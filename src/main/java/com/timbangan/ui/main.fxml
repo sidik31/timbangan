@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.timbangan.ui.MainController">
+
+    <!-- Bagian Atas (Display Angka Timbangan) -->
+    <top>
+        <VBox styleClass="scale-display">
+            <Label text="⚖ Digital Scale" styleClass="title-label"/>
+            <Label fx:id="lblBerat" text="0.000" styleClass="weight-label"/>
+            <Label text="kg" styleClass="unit-label"/>
+        </VBox>
+    </top>
+
+    <!-- Bagian Tengah (Kontrol) -->
+    <center>
+        <VBox spacing="15" styleClass="controls-box">
+            <Label text="Scale Controls" styleClass="section-title"/>
+
+            <Label text="Select Item to Weigh:"/>
+            <ComboBox fx:id="txtNamaBarang" promptText="Choose an item..."/>
+
+            <Label text="Unit:"/>
+       
+
+            <HBox spacing="10">
+                <Button text="Lanjut Timbangan" onAction="#handleNext" styleClass="start-btn"/>
+                <Button text="Tare" styleClass="secondary-btn"/>
+                <Button text="Simpan" onAction="#handleSave" styleClass="save-btn"/>
+                <Button text="Lihat Data" onAction="#handleView" styleClass="secondary-btn"/>
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>
